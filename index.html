@@ -66,7 +66,9 @@
     -webkit-backdrop-filter:saturate(1.4) blur(16px);
     backdrop-filter:saturate(1.4) blur(16px);
     border-bottom:1px solid rgba(122,94,140,.07);
+    transition:box-shadow .2s ease, border-color .2s ease;
   }
+  .appbar.scrolled{box-shadow:0 10px 24px -24px rgba(94,58,88,.75); border-bottom-color:rgba(122,94,140,.16)}
   .appbar .logo{
     width:32px; height:32px; border-radius:11px; flex:none;
     box-shadow:0 6px 14px -8px rgba(155,63,96,.55), 0 0 0 1px rgba(255,255,255,.9) inset;
@@ -135,6 +137,7 @@
   }
   .tile:hover{transform:translateY(-1.5px); box-shadow:0 14px 24px -20px rgba(94,58,88,.8)}
   .tile:active{transform:translateY(0)}
+  .tile.is-on{box-shadow:0 0 0 2px rgba(155,63,96,.14), 0 12px 24px -22px rgba(94,58,88,.85)}
   .tile .em, .tile .num, .tile .lab, .tile .sub{display:block}
   .tile .em{font-size:15px; line-height:1}
   .tile .num{margin-top:6px; font-size:19px; font-weight:800; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums}
@@ -915,6 +918,14 @@
         ' <span class="ar" aria-hidden="true">' + (open ? "↑" : "→") + "</span>";
     });
   });
+
+  /* ── 스크롤 시 앱바 그림자 ─────────────── */
+  var bar = document.querySelector(".appbar");
+  if (bar){
+    window.addEventListener("scroll", function(){
+      bar.classList.toggle("scrolled", window.scrollY > 4);
+    }, { passive: true });
+  }
 
   /* ── 시작 ─────────────────────────────── */
   paintClock(); paintDdays(); paintUrgent();
